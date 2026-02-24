@@ -7,6 +7,7 @@
 	"use strict";
 
 	const LEVEL_FIELDS = ["state", "county", "city"];
+	const DEFAULT_COUNTRY = "India";
 	const GEO_API = {
 		get_levels: "geo_extension.geo_extension.locations.get_levels",
 		get_options: "geo_extension.geo_extension.locations.get_level_options",
@@ -72,7 +73,13 @@
 		_geo = { mode: "freeform", levels: [], map: {}, initialized: true };
 
 		// Get current country value
-		const country = dlg.get_value("country");
+		let country = dlg.get_value("country");
+
+		// Auto-set country to India if empty
+		if (!country) {
+			dlg.set_value("country", DEFAULT_COUNTRY);
+			country = DEFAULT_COUNTRY;
+		}
 
 		// Watch for country changes
 		if (dlg.fields_dict.country) {
@@ -96,10 +103,8 @@
 			}
 		}
 
-		// If country already set, init
-		if (country) {
-			_on_dialog_country_change(dlg, country);
-		}
+		// Init with the country (auto-set or existing)
+		_on_dialog_country_change(dlg, country);
 	}
 
 	async function _on_dialog_country_change(dlg, country) {
@@ -275,11 +280,13 @@
 			_on_web_country_change(val);
 		});
 
-		// If country pre-filled
-		const initial = $country.val();
-		if (initial) {
-			_on_web_country_change(initial);
+		// Auto-set country to India if empty, otherwise use existing
+		let initial = $country.val();
+		if (!initial) {
+			$country.val(DEFAULT_COUNTRY).trigger("change");
+			initial = DEFAULT_COUNTRY;
 		}
+		_on_web_country_change(initial);
 	}
 
 	async function _on_web_country_change(country) {
