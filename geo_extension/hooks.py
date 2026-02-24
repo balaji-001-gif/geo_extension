@@ -30,7 +30,7 @@ app_license = "AGPLv3"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/geo_extension/css/geo_extension.css"
-# web_include_js = "/assets/geo_extension/js/geo_extension.js"
+web_include_js = "geo_web_address.bundle.js"
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "geo_extension/public/scss/website"
